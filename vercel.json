@@ -1,0 +1,55 @@
+{
+  "redirects": [
+    {
+      "source": "/guides/how-to-get-water-out-of-iphone-speaker",
+      "destination": "/iphone-speaker-cleaner/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-get-water-out-of-iphone-speaker.html",
+      "destination": "/iphone-speaker-cleaner/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-get-water-out-of-android-speaker",
+      "destination": "/android-speaker-cleaner/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-get-water-out-of-android-speaker.html",
+      "destination": "/android-speaker-cleaner/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-clean-earbuds-airpods-speaker",
+      "destination": "/airpods-speaker-cleaner/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-clean-earbuds-airpods-speaker.html",
+      "destination": "/airpods-speaker-cleaner/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-clean-phone-speaker-dust",
+      "destination": "/speaker-dust-cleaner/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-clean-phone-speaker-dust.html",
+      "destination": "/speaker-dust-cleaner/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.cleansonicz.com"
+        }
+      ],
+      "destination": "https://cleansonicz.com/:path*",
+      "permanent": true
+    }
+  ]
+}
