@@ -691,3 +691,230 @@ body.admin-bar .site-header { top: 32px; }
 .author-name { margin: 0 0 6px; font-weight: 700; }
 .author-name a { color: var(--cyan); }
 .author-bio { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+/* ===== v3.0 article reading experience (owner order 2 Jan 2027) =====
+   Outbaro-style readable articles: narrow measure, clear hierarchy,
+   TOC card, responsive tables, FAQ cards, mobile-first spacing.
+   Pure CSS on the existing markup, so every future article
+   published from the queue inherits it automatically. */
+.article { padding: 34px 0 16px; }
+.article .wrap { max-width: 840px; }
+.article .breadcrumbs { line-height: 1.6; overflow-wrap: anywhere; margin-bottom: 18px; }
+.article h1 {
+  font-size: clamp(30px, 5.2vw, 44px);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin-bottom: 16px;
+}
+.article .byline {
+  display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
+  color: var(--text-muted); font-size: 14px; font-weight: 600;
+  padding: 12px 16px; margin-bottom: 22px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.article .post-hero-img {
+  width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: 20px; border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow); margin: 4px 0 28px;
+}
+
+/* Prose */
+.article p, .article li {
+  color: #cbd5e1;
+  font-size: 17.5px;
+  line-height: 1.82;
+}
+.article p { margin-bottom: 18px; max-width: none; }
+.article ul, .article ol { margin: 4px 0 22px 22px; max-width: none; }
+.article li { margin-bottom: 10px; padding-left: 4px; }
+.article li::marker { color: var(--cyan); font-weight: 700; }
+.article a { text-decoration: underline; text-decoration-color: rgba(34,211,238,0.45); text-underline-offset: 3px; }
+.article a:hover { text-decoration-color: var(--cyan); }
+.article strong, .article b { color: var(--text); }
+.article em { color: var(--text-muted); }
+
+/* Direct-answer intro = highlighted short-answer box */
+.article .wrap > div > p:first-child {
+  font-size: 18.5px; line-height: 1.75; color: #e2e8f0;
+  background: linear-gradient(135deg, rgba(34,211,238,0.13), rgba(52,211,153,0.07));
+  border: 1px solid rgba(34,211,238,0.32);
+  border-left: 5px solid var(--cyan);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+}
+.article .wrap > div > p:first-child strong { color: var(--cyan); }
+
+/* Headings with accent + anchor offset under the fixed navbar */
+.article h2 {
+  font-size: clamp(23px, 3.6vw, 30px);
+  line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance;
+  margin: 44px 0 14px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 92px;
+  position: relative;
+}
+.article h2::before {
+  content: ""; position: absolute; top: -1px; left: 0;
+  width: 56px; height: 3px; border-radius: 3px;
+  background: var(--grad);
+}
+.article h3 {
+  font-size: clamp(18.5px, 2.8vw, 21px);
+  line-height: 1.35; margin: 30px 0 10px;
+  scroll-margin-top: 92px;
+}
+
+/* Table of contents card (the anchor-link list after "Contents") */
+.article h2:has(+ ul:has(> li > a[href^="#"])) {
+  margin-top: 30px; padding: 18px 22px 0;
+  border: 1px solid var(--border); border-bottom: none;
+  border-radius: 18px 18px 0 0;
+  background: var(--bg-card);
+  font-size: 15px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cyan);
+}
+.article h2:has(+ ul:has(> li > a[href^="#"]))::before { display: none; }
+.article ul:has(> li > a[href^="#"]) {
+  list-style: none; margin: 0 0 30px; padding: 12px 22px 18px;
+  border: 1px solid var(--border); border-top: none;
+  border-radius: 0 0 18px 18px;
+  background: var(--bg-card);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px 26px;
+  counter-reset: toc;
+}
+.article ul:has(> li > a[href^="#"]) li { margin: 0; padding: 0; font-size: 15.5px; line-height: 1.5; }
+.article ul:has(> li > a[href^="#"]) a {
+  display: flex; gap: 10px; align-items: baseline;
+  color: var(--text-muted); text-decoration: none;
+  padding: 8px 10px; border-radius: 10px;
+}
+.article ul:has(> li > a[href^="#"]) a::before {
+  counter-increment: toc; content: counter(toc, decimal-leading-zero);
+  color: var(--cyan); font-size: 12.5px; font-weight: 800; flex-shrink: 0;
+}
+.article ul:has(> li > a[href^="#"]) a:hover { color: var(--text); background: rgba(34,211,238,0.08); }
+
+/* Images: full column width, rounded, framed */
+.article p:has(> img) { margin: 26px 0; }
+.article img {
+  width: 100%; height: auto;
+  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.38);
+}
+
+/* Tables: card frame, zebra rows, horizontal scroll on small screens */
+.article table {
+  display: block; width: 100%;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-strong); border-radius: 16px;
+  margin: 22px 0 28px;
+  background: rgba(255,255,255,0.02);
+  scrollbar-width: thin;
+}
+.article table tbody, .article table thead { display: table; width: 100%; min-width: 620px; border-collapse: collapse; }
+.article table th, .article table td {
+  padding: 14px 16px; text-align: left; vertical-align: top;
+  font-size: 15.5px; line-height: 1.6;
+  border-bottom: 1px solid var(--border);
+}
+.article table th {
+  background: rgba(34,211,238,0.12); color: var(--text);
+  font-size: 14px; letter-spacing: 0.02em; white-space: nowrap;
+}
+.article table td { color: #cbd5e1; }
+.article table td:first-child { color: var(--text); font-weight: 600; }
+.article table tr:nth-child(even) td { background: rgba(255,255,255,0.025); }
+.article table tr:last-child td { border-bottom: none; }
+.article .table-wrap { border-radius: 16px; margin: 22px 0 28px; }
+
+/* FAQ: each question + answer as a card */
+.article h2#faq ~ h3 {
+  margin: 18px 0 0; padding: 18px 20px 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border); border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  font-size: 18px;
+}
+.article h2#faq ~ h3::before { content: "Q  "; color: var(--cyan); font-weight: 800; }
+.article h2#faq ~ h3 + p {
+  padding: 6px 20px 18px; margin-bottom: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border); border-top: none;
+  border-radius: 0 0 16px 16px;
+  font-size: 16.5px;
+}
+
+/* Bottom Line callout */
+.article h2#bottom-line + p {
+  background: linear-gradient(135deg, rgba(52,211,153,0.13), rgba(34,211,238,0.07));
+  border: 1px solid rgba(52,211,153,0.35);
+  border-left: 5px solid var(--aqua);
+  border-radius: 16px; padding: 20px 22px;
+  color: #e2e8f0; font-size: 17.5px;
+}
+
+/* Related Guides: internal-link list as cards */
+.article ul:has(> li > a[href^="/"]) {
+  list-style: none; margin: 6px 0 26px; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.article ul:has(> li > a[href^="/"]) li { margin: 0; padding: 0; }
+.article ul:has(> li > a[href^="/"]) a {
+  display: block; height: 100%;
+  padding: 16px 18px; border-radius: 14px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text); font-weight: 650; font-size: 15.5px; line-height: 1.5;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.article ul:has(> li > a[href^="/"]) a::after { content: "  →"; color: var(--cyan); font-weight: 800; }
+.article ul:has(> li > a[href^="/"]) a:hover {
+  transform: translateY(-2px); border-color: rgba(34,211,238,0.5);
+}
+
+/* Author box + CTA (also fixes undefined --surface/--muted vars) */
+.author-box { background: var(--bg-card); border-color: var(--border); border-radius: 18px; margin-top: 40px; }
+.author-bio { color: var(--text-muted); }
+.article .tool-cta { margin-top: 18px; border-radius: 18px; padding: 20px 22px; }
+.article .tool-cta p { font-size: 16.5px; }
+
+/* Blog list cards: same reading polish */
+.post-card { transition: transform 0.18s ease, border-color 0.18s ease; }
+.post-card:hover { transform: translateY(-3px); border-color: rgba(34,211,238,0.45); }
+.post-card h2 { text-wrap: balance; }
+
+/* Mobile breakpoints */
+@media (max-width: 700px) {
+  .article ul:has(> li > a[href^="#"]) { grid-template-columns: 1fr; }
+  .article ul:has(> li > a[href^="/"]) { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .article { padding: 24px 0 10px; }
+  .article .wrap { padding: 0 18px; }
+  .article h1 { font-size: clamp(27px, 8vw, 34px); }
+  .article .byline { padding: 10px 14px; font-size: 13.5px; }
+  .article .post-hero-img { border-radius: 16px; margin-bottom: 22px; }
+  .article p, .article li { font-size: 16.5px; line-height: 1.78; }
+  .article .wrap > div > p:first-child { font-size: 17px; padding: 16px 18px; }
+  .article h2 { margin-top: 36px; padding-top: 22px; }
+  .article h3 { margin-top: 24px; }
+  .article img { border-radius: 14px; }
+  .article table th, .article table td { padding: 12px 14px; font-size: 14.5px; }
+  .article h2#faq ~ h3 { padding: 16px 16px 2px; font-size: 17px; }
+  .article h2#faq ~ h3 + p { padding: 4px 16px 16px; font-size: 16px; }
+  .article h2#bottom-line + p { padding: 16px 18px; font-size: 16.5px; }
+  .author-box { flex-direction: column; gap: 12px; padding: 18px; }
+  .article .tool-cta { flex-direction: column; align-items: stretch; text-align: center; }
+  .article .tool-cta .btn { justify-content: center; }
+  .post-card { padding: 20px; }
+  .post-card h2 { font-size: 20px; }
+}
+@media (max-width: 400px) {
+  .article .wrap { padding: 0 16px; }
+  .article p, .article li { font-size: 16px; }
+  .article ul, .article ol { margin-left: 20px; }
+}
